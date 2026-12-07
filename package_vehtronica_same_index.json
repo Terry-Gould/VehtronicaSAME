@@ -9,15 +9,15 @@
         {
           "name": "Vehtronica SAMD/E Boards",
           "architecture": "same",
-          "version": "1.0.3",
+          "version": "1.0.4",
           "category": "Contributed",
           "help": {
             "online": "https://github.com/Terry-Gould/VehtronicaSAME"
           },
-          "url": "https://github.com/Terry-Gould/VehtronicaSAME/releases/download/1.0.3/VehtronicaSAME-same-1.0.3.zip",
-          "archiveFileName": "VehtronicaSAME-same-1.0.3.zip",
-          "checksum": "SHA-256:6b9bc1633527080c7e0b67551002922c8a9dc4ddcec903ef2e2d1e3c912434c8",
-          "size": "1038041",
+          "url": "https://github.com/Terry-Gould/VehtronicaSAME/releases/download/1.0.4/VehtronicaSAME-same-1.0.4.zip",
+          "archiveFileName": "VehtronicaSAME-same-1.0.4.zip",
+          "checksum": "SHA-256:daa5e68b872413e31f17e0b06479f18f3083b17c72061899cfcad4574a07e8a4",
+          "size": "1038248",
           "boards": [
             {
               "name": "Vehtronica MicroCAN-FD"

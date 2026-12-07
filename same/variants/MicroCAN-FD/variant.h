@@ -57,7 +57,7 @@ extern "C"
  *----------------------------------------------------------------------------*/
 
 // Number of pins defined in PinDescription array
-#define PINS_COUNT           (14u)
+#define PINS_COUNT           (15u)
 #define NUM_DIGITAL_PINS     (3u)
 #define NUM_ANALOG_INPUTS    (0u)
 #define NUM_ANALOG_OUTPUTS   (0u)
@@ -106,6 +106,10 @@ static const uint8_t DAC1 = PIN_DAC1;
 // Board Specific
 #define VIN_STATUS (0)
 #define VIN_ST (0)
+
+// PB01 (schematic VBUS_DET): LOW = USB VBUS present, HIGH = absent.
+// Configure as INPUT; R17 provides an external 10k pull-up to 3.3V.
+#define VBUS_DETECT_N (14ul)
 
 #ifdef __cplusplus
 }
