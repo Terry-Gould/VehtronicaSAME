@@ -103,13 +103,9 @@ static const uint8_t DAC1 = PIN_DAC1;
 #define PIN_CAN1_TX     (9)
 #define PIN_CAN1_RX     (10)
 
-// Board Specific
-#define VIN_STATUS (0)
-#define VIN_ST (0)
-
-// PB01 (schematic VBUS_DET): LOW = USB VBUS present, HIGH = absent.
-// Configure as INPUT; R17 provides an external 10k pull-up to 3.3V.
-#define VBUS_DETECT_N (14ul)
+// Board-specific reserved pins
+// Arduino pin indices 0 and 14 are reserved for internal hardware.
+// Do not use these pins in application sketches.
 
 #ifdef __cplusplus
 }

@@ -259,7 +259,7 @@ static __attribute__((optimize("O3"))) void burnCoreSlice() {
   }
 
   const uint16_t scratchIndex = uint16_t((uint32_t(acc ^ acc2) ^ gScratch[(acc >> 8) & 511]) & 0x1FF);
-  gPowerSink ^= uint32_t(digitalRead(VIN_STATUS)) + uint32_t(acc) + gScratch[scratchIndex];
+  gPowerSink ^= uint32_t(acc) + gScratch[scratchIndex];
   gFloatLoad = a + b + c + d + e + f + g + h;
   gMacLoad = acc ^ acc2;
 }
@@ -310,7 +310,6 @@ void setup() {
   }
 
   enableExternalTransceivers();
-  pinMode(VIN_STATUS, INPUT);
   enableInternalPeripheralLoad();
   startDmaMemoryHammer();
   initFramePool(gFramePool0, CAN0_PAYLOAD_MARKER, 0x100);

@@ -21,7 +21,7 @@
 
 const PinDescription g_APinDescription[PINS_COUNT]=
 {
-  // Vin Status
+  // 0: Reserved for internal hardware (PB00)
   { PORTB, 0, PIO_DIGITAL, PIN_ATTR_NONE, No_ADC_Channel, NOT_ON_PWM, NOT_ON_TIMER, EXTERNAL_INT_NONE },
 
   // USB
@@ -45,8 +45,7 @@ const PinDescription g_APinDescription[PINS_COUNT]=
   { NOT_A_PORT, 0, PIO_NOT_A_PIN, PIN_ATTR_NONE, No_ADC_Channel, NOT_ON_PWM, NOT_ON_TIMER, EXTERNAL_INT_NONE },
   { PORTA,  2, PIO_ANALOG, PIN_ATTR_ANALOG, ADC_Channel0, NOT_ON_PWM, NOT_ON_TIMER, EXTERNAL_INT_2 },
 
-  // 14: VBUS_DETECT_N, PB01. Q1 pulls LOW when USB VBUS is present.
-  // R17 provides an external 10k pull-up to 3.3V when VBUS is absent.
+  // 14: Reserved for internal hardware (PB01)
   { PORTB, 1, PIO_DIGITAL, PIN_ATTR_DIGITAL, No_ADC_Channel, NOT_ON_PWM, NOT_ON_TIMER, EXTERNAL_INT_1 },
 
 } ;

@@ -39,18 +39,18 @@ using namespace CANMessageSignal;
 CANSignalStudioInterface webapp;
 WebAppChannel microCan0(can0, webapp, "MicroCAN CAN0");
 
-EnumMap vinStatusMap({ { 0, "USB" },
-                       { 1, "VIN" } });
+EnumMap can0BusOffMap({ { 0, "No" },
+                        { 1, "Yes" } });
 
-DeviceParameter vinStatus({ .name = "VIN Status",
-                            .access = READ_ONLY,
-                            .dataType = UNSIGNED,
-                            .unit = "",
-                            .group = "Power",
-                            .min = 0.0,
-                            .max = 1.0,
-                            .defaultValue = 0.0,
-                            .enumMap = &vinStatusMap });
+DeviceParameter can0BusOff({ .name = "CAN0 Bus Off",
+                             .access = READ_ONLY,
+                             .dataType = UNSIGNED,
+                             .unit = "",
+                             .group = "CAN Diagnostics",
+                             .min = 0.0,
+                             .max = 1.0,
+                             .defaultValue = 0.0,
+                             .enumMap = &can0BusOffMap });
 
 CanMessage engine201({ .name = "Engine201",
                        .idType = STANDARD,
@@ -76,7 +76,6 @@ CanByteSignal rpm({ .name = "EngineRPM",
 void setup() {
   pinMode(PIN_CAN0_STANDBY, OUTPUT);
   digitalWrite(PIN_CAN0_STANDBY, LOW);
-  pinMode(VIN_STATUS, INPUT);
 
   Serial.begin(115200);
   webapp.attachSerial(Serial);
@@ -86,7 +85,7 @@ void setup() {
 
   engine201.addSignal(rpm);
   webapp.registerMessage(microCan0, engine201);
-  webapp.registerParameter(vinStatus);
+  webapp.registerParameter(can0BusOff);
 
   ACANFD_SAME_Settings settings0(ACANFD_SAME_Settings::CLOCK_48MHz, 500 * 1000, DataBitRateFactor::x1);
   settings0.mModuleMode = ACANFD_SAME_Settings::NORMAL_FD;
@@ -95,7 +94,7 @@ void setup() {
 
 void loop() {
   webapp.service();
-  vinStatus.setValue(digitalRead(VIN_STATUS) == HIGH ? 1.0 : 0.0);
+  can0BusOff.setValue(can0.getStatus().isBusOff() ? 1.0 : 0.0);
   rpm.setSignalValue(3000);
   webapp.sendIfDue(microCan0, engine201, 50);
 }
